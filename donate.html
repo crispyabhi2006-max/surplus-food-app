@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate Food - FoodShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  g
+  <style>
+    :root {
+      --green-deep: #1a3d2b;
+      --green-mid: #2d6a4f;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --cream: #faf7f2;
+      --warm-white: #fff9f2;
+      --text-dark: #1a1a1a;
+      --text-muted: #6b7565;
+      --accent: #f4a261;
+      --accent-light: #fef3e2;
+      --shadow: 0 8px 40px rgba(26,61,43,0.12);
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: var(--green-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span { color: var(--green-light); }
+
+    nav ul { list-style: none; display: flex; gap: 32px; }
+
+    nav ul a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: #fff; }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--green-deep) !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+    }
+
+    .page-hero {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+      padding: 64px 48px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .page-hero .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: var(--green-pale);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 em { font-style: normal; color: var(--green-light); }
+
+    .page-hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .main-wrap {
+      max-width: 1100px;
+      margin: -40px auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--green-deep);
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+
+    .form-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--green-pale);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #e2ece5;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #bbb; }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .photo-upload {
+      border: 2px dashed #c8e6d0;
+      border-radius: 12px;
+      background: #f4fbf6;
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .photo-upload:hover { border-color: var(--green-light); background: #eaf7ef; }
+
+    .photo-upload input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-upload .upload-icon { font-size: 36px; margin-bottom: 8px; }
+    .photo-upload p { font-size: 13px; color: var(--text-muted); }
+    .photo-upload strong { color: var(--green-mid); }
+
+    #photo-preview {
+      display: none;
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 14px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--green-deep);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .success-msg {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--green-pale);
+      border: 1px solid #b7e4c7;
+      border-radius: 12px;
+      color: var(--green-deep);
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sidebar-stack { display: flex; flex-direction: column; gap: 20px; }
+
+    .side-card {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .side-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--green-deep);
+      margin-bottom: 16px;
+    }
+
+    .tip-list { list-style: none; }
+
+    .tip-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .tip-list li .tip-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--green-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .stat-box .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--green-light);
+    }
+
+    .stat-box p { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+    .impact-card { background: linear-gradient(135deg, var(--accent-light), #fff8ee); border: 1px solid #fde8c8; }
+    .impact-card h3 { color: #c2601a; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: var(--green-deep);
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .main-wrap { grid-template-columns: 1fr; }
+      nav { padding: 16px 20px; }
+      nav ul { gap: 16px; }
+      .form-card { padding: 28px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .page-hero { padding: 48px 20px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🍱 Food<span>Share</span></div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="browse.html">Browse</a></li>
+    <li><a href="donate.html" class="nav-cta">+ Donate</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="tag">Make a difference today</div>
+  <h1>Share your <em>surplus food</em><br>with those who need it</h1>
+  <p>Every meal you share creates a ripple of kindness. Fill in the details below and someone nearby will pick it up.</p>
+</div>
+
+<div class="main-wrap">
+
+  <div class="form-card">
+    <h2>Post a Food Donation</h2>
+    <p>Takes less than 2 minutes. All fields are required.</p>
+
+    <div class="form-section-label">Your Details</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Rahul Kumar" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="e.g. 9876543210" />
+      </div>
+    </div>
+
+    <div class="form-section-label">Food Details</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Food Item</label>
+        <input type="text" id="food" placeholder="e.g. Rice & Dal" />
+      </div>
+      <div class="form-group">
+        <label>Quantity</label>
+        <input type="text" id="quantity" placeholder="e.g. 10 portions" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Pickup Location</label>
+        <input type="text" id="location" placeholder="e.g. Anna Nagar, Chennai" />
+      </div>
+      <div class="form-group">
+        <label>Available Until</label>
+        <input type="time" id="time" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Additional Notes <span style="color:#bbb; font-weight:400">(optional)</span></label>
+      <textarea id="notes" placeholder="e.g. Vegetarian, freshly cooked, packed in boxes..."></textarea>
+    </div>
+
+    <div class="form-section-label">Food Photo</div>
+    <div class="photo-upload">
+      <input type="file" id="photo" accept="image/*" onchange="previewPhoto(this)" />
+      <div class="upload-icon">📷</div>
+      <p><strong>Click to upload</strong> or drag & drop</p>
+      <p style="font-size:12px; margin-top:4px;">JPG, PNG up to 5MB</p>
+    </div>
+    <img id="photo-preview" alt="Preview" />
+
+    <div style="margin-top: 32px;">
+      <button class="submit-btn" onclick="submitFood()">🍱 Post Food Donation</button>
+    </div>
+    <div id="success-msg" class="success-msg">
+      ✅ Food posted successfully! Someone will contact you soon.
+    </div>
+  </div>
+
+  <div class="sidebar-stack">
+    <div class="side-card">
+      <h3>📊 Impact So Far</h3>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">1,250</div><p>Donations</p></div>
+        <div class="stat-box"><div class="num">520kg</div><p>Food Saved</p></div>
+        <div class="stat-box"><div class="num">890</div><p>People Fed</p></div>
+        <div class="stat-box"><div class="num">45</div><p>NGO Partners</p></div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h3>✅ Tips for a Good Post</h3>
+      <ul class="tip-list">
+        <li><div class="tip-icon">📸</div><span>Add a clear photo — listings with photos get claimed 3× faster.</span></li>
+        <li><div class="tip-icon">⏰</div><span>Set a realistic pickup time so food doesn't go to waste.</span></li>
+        <li><div class="tip-icon">📍</div><span>Be specific with your location — include a landmark if possible.</span></li>
+        <li><div class="tip-icon">📦</div><span>Mention if food is packed or if the receiver needs to bring containers.</span></li>
+      </ul>
+    </div>
+
+    <div class="side-card impact-card">
+      <h3>🌱 Why It Matters</h3>
+      <p style="font-size:13px; color:#8a4a1a; line-height:1.7;">India wastes <strong>67 million tonnes</strong> of food annually — enough to feed 190 million people. Every donation you make directly fights this crisis.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>Made with ❤️ to reduce food waste &nbsp;|&nbsp; FoodShare 2024</footer>
+
+<script>
+  function previewPhoto(input) {
+    const preview = document.getElementById('photo-preview');
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function submitFood() {
+    const name     = document.getElementById('name').value.trim();
+    const food     = document.getElementById('food').value.trim();
+    const quantity = document.getElementById('quantity').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const time     = document.getElementById('time').value;
+    const phone    = document.getElementById('phone').value.trim();
+    const notes    = document.getElementById('notes').value.trim();
+    const photoInput = document.getElementById('photo');
+
+    if (!name || !food || !quantity || !location || !time || !phone) {
+      alert('⚠️ Please fill in all required fields!');
+      return;
+    }
+
+    if (photoInput.files && photoInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => saveFood(name, food, quantity, location, time, phone, notes, e.target.result);
+      reader.readAsDataURL(photoInput.files[0]);
+    } else {
+      saveFood(name, food, quantity, location, time, phone, notes, null);
+    }
+  }
+
+  function saveFood(name, food, quantity, location, time, phone, notes, photo) {
+    const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+    donations.push({ name, food, quantity, location, time, phone, notes, photo });
+    localStorage.setItem('donations', JSON.stringify(donations));
+
+    document.getElementById('success-msg').style.display = 'block';
+    document.getElementById('name').value = '';
+    document.getElementById('food').value = '';
+    document.getElementById('quantity').value = '';
+    document.getElementById('location').value = '';
+    document.getElementById('time').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('notes').value = '';
+    document.getElementById('photo').value = '';
+    document.getElementById('photo-preview').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

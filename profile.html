@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login - FoodShare</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">🍱 FoodShare</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html">Browse Food</a></li>
+        <li><a href="donate.html">Donate Food</a></li>
+      </ul>
+    </nav>
+
+    <!-- LOGIN SECTION -->
+    <section class="form-section">
+      <h2 id="form-title">🔐 Login to FoodShare</h2>
+      <p id="form-subtitle">Welcome back! Login to manage your donations.</p>
+
+      <div class="form-card">
+
+        <!-- TOGGLE BUTTONS -->
+        <div class="toggle-btns">
+          <button class="toggle-btn active" onclick="showLogin()">Login</button>
+          <button class="toggle-btn" onclick="showSignup()">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="login-form">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="e.g. abhishek@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" />
+          </div>
+          <button class="btn" style="width:100%" onclick="loginUser()">🔐 Login</button>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signup-form" style="display:none;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signup-name" placeholder="e.g. Abhishek Kumar" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="signup-email" placeholder="e.g. abhishek@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" placeholder="Create a password" />
+          </div>
+          <button class="btn" style="width:100%" onclick="signupUser()">✅ Create Account</button>
+        </div>
+
+        <div id="auth-msg" class="success-msg" style="display:none;"></div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Made with ❤️ to reduce food waste | FoodShare 2024</p>
+    </footer>
+
+    <script>
+      // Check if already logged in
+      const loggedIn = localStorage.getItem('loggedInUser');
+      if (loggedIn) {
+        window.location.href = 'profile.html';
+      }
+
+      function showLogin() {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('signup-form').style.display = 'none';
+        document.getElementById('form-title').textContent = '🔐 Login to FoodShare';
+        document.getElementById('form-subtitle').textContent = 'Welcome back!';
+        document.querySelectorAll('.toggle-btn')[0].classList.add('active');
+        document.querySelectorAll('.toggle-btn')[1].classList.remove('active');
+      }
+
+      function showSignup() {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('signup-form').style.display = 'block';
+        document.getElementById('form-title').textContent = '👤 Create Account';
+        document.getElementById('form-subtitle').textContent = 'Join FoodShare today!';
+        document.querySelectorAll('.toggle-btn')[0].classList.remove('active');
+        document.querySelectorAll('.toggle-btn')[1].classList.add('active');
+      }
+
+      function signupUser() {
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+
+        if (!name || !email || !password) {
+          alert('⚠️ Please fill in all fields!');
+          return;
+        }
+
+        // Get existing users
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+        // Check if email already exists
+        if (users.find(u => u.email === email)) {
+          alert('⚠️ Email already registered! Please login.');
+          return;
+        }
+
+        // Save new user
+        users.push({ name, email, password });
+        localStorage.setItem('users', JSON.stringify(users));
+
+        const msg = document.getElementById('auth-msg');
+        msg.textContent = '✅ Account created! Please login.';
+        msg.style.display = 'block';
+        setTimeout(() => showLogin(), 1500);
+      }
+
+      function loginUser() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+          alert('⚠️ Please fill in all fields!');
+          return;
+        }
+
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (!user) {
+          alert('❌ Wrong email or password!');
+          return;
+        }
+
+        // Save logged in user
+        localStorage.setItem('loggedInUser', JSON.stringify(user));
+        window.location.href = 'profile.html';
+      }
+    </script>
+
+  </body>
+</html>

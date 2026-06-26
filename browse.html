@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Browse Food - FoodShare</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">🍱 FoodShare</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="browse.html">Browse Food</a></li>
+        <li><a href="donate.html">Donate Food</a></li>
+        <li><a href="login.html">👤 Login</a></li>
+      </ul>
+    </nav>
+
+    <!-- BROWSE SECTION -->
+    <section class="browse-section">
+      <h2>🔍 Available Food Near You</h2>
+      <p>Click "Claim" on any listing to reserve it for pickup.</p>
+
+      <div class="food-grid" id="food-grid">
+
+        <!-- Food Card 1 -->
+        <div class="food-card">
+          <div class="food-emoji">🍚</div>
+          <h3>Rice & Dal</h3>
+          <p>📦 10 portions</p>
+          <p>📍 Anna Nagar, Chennai</p>
+          <p>⏰ Available until 7:00 PM</p>
+          <p>👤 Posted by: Rahul</p>
+          <button class="btn claim-btn" onclick="claimFood(this)">🤝 Claim</button>
+        </div>
+
+        <!-- Food Card 2 -->
+        <div class="food-card">
+          <div class="food-emoji">🍞</div>
+          <h3>Bread & Pastries</h3>
+          <p>📦 20 pieces</p>
+          <p>📍 T. Nagar, Chennai</p>
+          <p>⏰ Available until 6:00 PM</p>
+          <p>👤 Posted by: Priya Bakery</p>
+          <button class="btn claim-btn" onclick="claimFood(this)">🤝 Claim</button>
+        </div>
+
+        <!-- Food Card 3 -->
+        <div class="food-card">
+          <div class="food-emoji">🍛</div>
+          <h3>Biryani</h3>
+          <p>📦 15 plates</p>
+          <p>📍 Adyar, Chennai</p>
+          <p>⏰ Available until 8:00 PM</p>
+          <p>👤 Posted by: Hotel Saravana</p>
+          <button class="btn claim-btn" onclick="claimFood(this)">🤝 Claim</button>
+        </div>
+
+        <!-- Food Card 4 -->
+        <div class="food-card">
+          <div class="food-emoji">🥗</div>
+          <h3>Mixed Vegetables</h3>
+          <p>📦 3 kg</p>
+          <p>📍 Velachery, Chennai</p>
+          <p>⏰ Available until 5:30 PM</p>
+          <p>👤 Posted by: Sunita</p>
+          <button class="btn claim-btn" onclick="claimFood(this)">🤝 Claim</button>
+        </div>
+
+        <!-- Food Card 5 -->
+        <div class="food-card">
+          <div class="food-emoji">🍜</div>
+          <h3>Noodles & Soup</h3>
+          <p>📦 8 portions</p>
+          <p>📍 Porur, Chennai</p>
+          <p>⏰ Available until 9:00 PM</p>
+          <p>👤 Posted by: Dragon House</p>
+          <button class="btn claim-btn" onclick="claimFood(this)">🤝 Claim</button>
+        </div>
+
+        <!-- Food Card 6 -->
+        <div class="food-card">
+          <div class="food-emoji">🍰</div>
+          <h3>Cake Slices</h3>
+          <p>📦 12 slices</p>
+          <p>📍 Nungambakkam, Chennai</p>
+          <p>⏰ Available until 6:30 PM</p>
+          <p>👤 Posted by: Sweet Corner</p>
+          <button class="btn claim-btn" onclick="claimFood(this)">🤝 Claim</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Made with ❤️ to reduce food waste | FoodShare 2024</p>
+    </footer>
+
+<script>
+  function loadFood() {
+    const grid = document.getElementById('food-grid');
+    const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+
+    if (donations.length === 0) {
+      grid.innerHTML = '<p style="text-align:center; color:#666;">No food listings yet. Be the first to donate! 🍱</p>';
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    donations.forEach((d, index) => {
+      const photoHTML = d.photo
+        ? `<img src="${d.photo}" alt="Food Photo" style="width:100%; border-radius:8px; margin-bottom:12px; max-height:160px; object-fit:cover;" />`
+        : `<div class="food-emoji">🍱</div>`;
+
+      grid.innerHTML += `
+        <div class="food-card">
+          ${photoHTML}
+          <h3>${d.food}</h3>
+          <p>📦 ${d.quantity}</p>
+          <p>📍 ${d.location}</p>
+          <p>⏰ Available until ${d.time}</p>
+          <p>👤 Posted by: ${d.name}</p>
+          <button class="btn claim-btn" onclick="alert('📞 Contact: ${d.phone}')">🤝 Claim</button>
+        </div>
+      `;
+    });
+  }
+
+  loadFood();
+</script>
+
+  </body>
+</html>

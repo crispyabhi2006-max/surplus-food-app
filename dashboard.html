@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodShare Advanced Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f3f7f4;
+}
+
+.dashboard{
+  display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:260px;
+  height:100vh;
+  background:#14532d;
+  color:white;
+  padding:25px;
+  position:fixed;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:40px;
+}
+
+.menu{
+  list-style:none;
+}
+
+.menu li{
+  padding:15px;
+  margin:10px 0;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.menu li:hover{
+  background:rgba(255,255,255,0.15);
+}
+
+.menu li i{
+  margin-right:10px;
+}
+
+/* MAIN */
+
+.main{
+  margin-left:260px;
+  width:100%;
+  padding:30px;
+}
+
+/* TOPBAR */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.topbar h1{
+  font-size:32px;
+  color:#111827;
+}
+
+.search-box{
+  background:white;
+  padding:12px 20px;
+  border-radius:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  width:250px;
+}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card-top i{
+  font-size:28px;
+  color:#16a34a;
+}
+
+.card h2{
+  margin-top:20px;
+  font-size:34px;
+  color:#111827;
+}
+
+.card p{
+  color:#6b7280;
+  margin-top:5px;
+}
+
+/* CHART SECTION */
+
+.chart-section{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:25px;
+}
+
+.chart-box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.chart-box h3{
+  margin-bottom:20px;
+}
+
+/* TABLE */
+
+.table-section{
+  margin-top:40px;
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.table-section h3{
+  margin-bottom:20px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+table th{
+  text-align:left;
+  padding:15px;
+  background:#14532d;
+  color:white;
+}
+
+table td{
+  padding:15px;
+  border-bottom:1px solid #eee;
+}
+
+.status{
+  padding:6px 14px;
+  border-radius:20px;
+  color:white;
+  font-size:14px;
+}
+
+.available{
+  background:#16a34a;
+}
+
+.claimed{
+  background:#f59e0b;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .sidebar{
+    width:80px;
+  }
+
+  .sidebar .logo{
+    font-size:18px;
+  }
+
+  .menu li span{
+    display:none;
+  }
+
+  .main{
+    margin-left:80px;
+  }
+
+  .chart-section{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="logo">🍱 FoodShare</div>
+
+    <ul class="menu">
+      <li><i class="fa-solid fa-house"></i><span> Dashboard</span></li>
+      <li><i class="fa-solid fa-bowl-food"></i><span> Donations</span></li>
+      <li><i class="fa-solid fa-location-dot"></i><span> Nearby Food</span></li>
+      <li><i class="fa-solid fa-users"></i><span> NGOs</span></li>
+      <li><i class="fa-solid fa-chart-line"></i><span> Analytics</span></li>
+      <li><i class="fa-solid fa-gear"></i><span> Settings</span></li>
+    </ul>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <div class="topbar">
+
+      <h1>Dashboard</h1>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search...">
+      </div>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+    <div class="card progress-card">
+
+  <div class="progress-top">
+    <h3>Food Waste Reduced</h3>
+    <span>78%</span>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+
+  <p>This month performance</p>
+
+</div>
+        <div class="card-top">
+          <h4>Total Donations</h4>
+          <i class="fa-solid fa-box"></i>
+        </div>
+
+        <h2>1,250</h2>
+        <p>+15% this month</p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h4>People Helped</h4>
+          <i class="fa-solid fa-users"></i>
+        </div>
+
+        <h2>890</h2>
+        <p>+10% this week</p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h4>Food Saved</h4>
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+
+        <h2>520kg</h2>
+        <p>Reduced waste</p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h4>Active NGOs</h4>
+          <i class="fa-solid fa-building"></i>
+        </div>
+
+        <h2>45</h2>
+        <p>Connected partners</p>
+      </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="chart-section">
+
+      <div class="chart-box">
+        <h3>Weekly Donations</h3>
+        <canvas id="donationChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Food Categories</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-section">
+
+      <h3>Recent Donations</h3>
+
+      <table>
+
+        <tr>
+          <th>Food</th>
+          <th>Quantity</th>
+          <th>Location</th>
+          <th>Status</th>
+        </tr>
+
+        <tr>
+          <td>Chicken Biryani</td>
+          <td>10 Plates</td>
+          <td>Velachery</td>
+          <td><span class="status available">Available</span></td>
+        </tr>
+
+        <tr>
+          <td>Veg Meals</td>
+          <td>15 Packs</td>
+          <td>Tambaram</td>
+          <td><span class="status claimed">Claimed</span></td>
+        </tr>
+
+        <tr>
+          <td>Fruits</td>
+          <td>8 Boxes</td>
+          <td>Chennai</td>
+          <td><span class="status available">Available</span></td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('donationChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Donations',
+            data: [12,19,8,15,22,30,18],
+            borderWidth: 3,
+            tension:0.4
+        }]
+    }
+});
+
+const pie = document.getElementById('pieChart');
+
+new Chart(pie, {
+    type: 'doughnut',
+    data: {
+        labels: ['Rice','Meals','Fruits','Snacks'],
+        datasets: [{
+            data: [35,25,20,20]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
